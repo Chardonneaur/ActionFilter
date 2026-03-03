@@ -1,0 +1,40 @@
+{
+    "ActionFilter": {
+        "PluginDescription": "Action-level filtering for Matomo. Provides API methods and a UI that filter individual page views and actions directly (not visits containing matching actions), giving accurate per-action metrics. Addresses https://github.com/matomo-org/matomo/issues/22712.",
+
+        "MenuLabel": "Action Filter",
+        "PageTitle": "Action-Level Filter",
+        "PageDescription": "Unlike Matomo segments (which filter visits containing matching actions and then count all their pages), this tool counts only the specific actions that match your filter — giving you true action-level metrics.",
+
+        "ReportPageViews": "Action-Level Page Views",
+        "ReportPageTitles": "Action-Level Page Titles",
+        "SubcategoryLabel": "Action-Level Reports",
+
+        "FilterLabel": "Action Filter",
+        "FilterSyntaxHelp": "Supported dimensions: pageUrl, pageTitle. Operators: == (equals), != (not), =@ (contains), !@ (not contains), =^ (starts with). Use ; to AND multiple conditions.",
+        "FilterTypeLabel": "Group results by",
+        "LimitLabel": "Max rows",
+        "ApplyFilter": "Apply Filter",
+
+        "TypePageViews": "Page URLs",
+        "TypePageTitles": "Page Titles",
+
+        "SyntaxReference": "Syntax reference",
+        "SyntaxExample": "Example",
+        "SyntaxMeaning": "Meaning",
+
+        "ActiveFilter": "Active filter",
+        "NoFilterDoc": "Set actionFilter in the URL to filter at the action level. Example: actionFilter=pageUrl=@/products",
+
+        "UniquePages": "Unique Pages",
+        "NoResults": "No actions matched the filter for this period.",
+        "RowsShown": "rows",
+        "LimitNote": "limit reached — increase Max rows to see more",
+
+        "ScopeSession": "Sessions",
+        "ScopeAction": "Actions",
+        "ScopeToggleLabel": "Apply to",
+        "ScopeHint": "Action scope: counts only the specific matching page views, not all pages in visits that contained those actions. Best used with pageUrl and pageTitle dimensions.",
+        "ScopeBadgeTitle": "Action-level segment — counts individual matching actions, not visits"
+    }
+}

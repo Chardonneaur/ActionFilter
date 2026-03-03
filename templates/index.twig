@@ -1,0 +1,200 @@
+{% extends 'admin.twig' %}
+
+{% set title %}{{ 'ActionFilter_PageTitle'|translate }}{% endset %}
+
+{% block content %}
+<div class="card" style="max-width: 1100px;">
+    <div class="card-content">
+
+        <h2>{{ 'ActionFilter_PageTitle'|translate }}</h2>
+        <p style="color:#666; margin-bottom:1.5rem;">
+            {{ 'ActionFilter_PageDescription'|translate }}
+        </p>
+
+        {# ── Filter form ─────────────────────────────────────────────────── #}
+        <form method="GET" action="index.php" style="margin-bottom:2rem;">
+            <input type="hidden" name="module" value="ActionFilter">
+            <input type="hidden" name="action" value="index">
+
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:1rem; margin-bottom:1rem;">
+
+                <div>
+                    <label style="font-weight:600; display:block; margin-bottom:.3rem;">
+                        {{ 'General_Site'|translate }} ID
+                    </label>
+                    <input type="number" name="idSite" value="{{ idSite }}" min="1"
+                           class="browser-default" style="width:100%; padding:.5rem; border:1px solid #ccc; border-radius:4px;">
+                </div>
+
+                <div>
+                    <label style="font-weight:600; display:block; margin-bottom:.3rem;">
+                        {{ 'General_Period'|translate }}
+                    </label>
+                    <select name="period" class="browser-default"
+                            style="width:100%; padding:.5rem; border:1px solid #ccc; border-radius:4px;">
+                        <option value="day"   {% if period == 'day'   %}selected{% endif %}>{{ 'Intl_PeriodDay'|translate }}</option>
+                        <option value="week"  {% if period == 'week'  %}selected{% endif %}>{{ 'Intl_PeriodWeek'|translate }}</option>
+                        <option value="month" {% if period == 'month' %}selected{% endif %}>{{ 'Intl_PeriodMonth'|translate }}</option>
+                        <option value="year"  {% if period == 'year'  %}selected{% endif %}>{{ 'Intl_PeriodYear'|translate }}</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label style="font-weight:600; display:block; margin-bottom:.3rem;">
+                        {{ 'General_Date'|translate }}
+                    </label>
+                    <input type="text" name="date" value="{{ date }}"
+                           placeholder="today, yesterday, 2024-01-15"
+                           class="browser-default"
+                           style="width:100%; padding:.5rem; border:1px solid #ccc; border-radius:4px;">
+                </div>
+
+            </div>
+
+            <div style="margin-bottom:1rem;">
+                <label style="font-weight:600; display:block; margin-bottom:.3rem;">
+                    {{ 'ActionFilter_FilterLabel'|translate }}
+                </label>
+                <input type="text" name="actionFilter" value="{{ actionFilter }}"
+                       placeholder="pageUrl=@/products;pageTitle!=Error"
+                       class="browser-default"
+                       style="width:100%; padding:.5rem; border:1px solid #ccc; border-radius:4px; font-family:monospace;">
+                <small style="color:#888; display:block; margin-top:.4rem;">
+                    {{ 'ActionFilter_FilterSyntaxHelp'|translate }}
+                </small>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1.2rem;">
+
+                <div>
+                    <label style="font-weight:600; display:block; margin-bottom:.3rem;">
+                        {{ 'ActionFilter_FilterTypeLabel'|translate }}
+                    </label>
+                    <select name="filterType" class="browser-default"
+                            style="width:100%; padding:.5rem; border:1px solid #ccc; border-radius:4px;">
+                        <option value="pageViews"  {% if filterType == 'pageViews'  %}selected{% endif %}>
+                            {{ 'ActionFilter_TypePageViews'|translate }}
+                        </option>
+                        <option value="pageTitles" {% if filterType == 'pageTitles' %}selected{% endif %}>
+                            {{ 'ActionFilter_TypePageTitles'|translate }}
+                        </option>
+                    </select>
+                </div>
+
+                <div>
+                    <label style="font-weight:600; display:block; margin-bottom:.3rem;">
+                        {{ 'ActionFilter_LimitLabel'|translate }}
+                    </label>
+                    <input type="number" name="filterLimit" value="{{ filterLimit }}" min="1" max="5000"
+                           class="browser-default"
+                           style="width:100%; padding:.5rem; border:1px solid #ccc; border-radius:4px;">
+                </div>
+
+            </div>
+
+            <button type="submit" class="btn">
+                {{ 'ActionFilter_ApplyFilter'|translate }}
+            </button>
+        </form>
+
+        {# ── Syntax reference ────────────────────────────────────────────── #}
+        <details style="margin-bottom:2rem; color:#555;">
+            <summary style="cursor:pointer; font-weight:600;">
+                {{ 'ActionFilter_SyntaxReference'|translate }}
+            </summary>
+            <div style="margin-top:.8rem; background:#f8f8f8; border-radius:4px; padding:1rem;">
+                <table style="border-collapse:collapse; font-family:monospace; font-size:.9rem; width:100%;">
+                    <thead>
+                        <tr style="background:#eee;">
+                            <th style="padding:.4rem .8rem; text-align:left;">{{ 'ActionFilter_SyntaxExample'|translate }}</th>
+                            <th style="padding:.4rem .8rem; text-align:left;">{{ 'ActionFilter_SyntaxMeaning'|translate }}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td style="padding:.3rem .8rem;">pageUrl=@/products</td>  <td style="padding:.3rem .8rem;">URL contains &ldquo;/products&rdquo;</td></tr>
+                        <tr style="background:#f8f8f8;"><td style="padding:.3rem .8rem;">pageUrl==https://x.com/p</td><td style="padding:.3rem .8rem;">URL exact match</td></tr>
+                        <tr><td style="padding:.3rem .8rem;">pageUrl!=https://x.com/p</td><td style="padding:.3rem .8rem;">URL not equal</td></tr>
+                        <tr style="background:#f8f8f8;"><td style="padding:.3rem .8rem;">pageUrl=^/blog</td>         <td style="padding:.3rem .8rem;">URL starts with &ldquo;/blog&rdquo;</td></tr>
+                        <tr><td style="padding:.3rem .8rem;">pageTitle=@Home</td>      <td style="padding:.3rem .8rem;">Page title contains &ldquo;Home&rdquo;</td></tr>
+                        <tr style="background:#f8f8f8;"><td style="padding:.3rem .8rem;">pageTitle!@Error</td>      <td style="padding:.3rem .8rem;">Page title does not contain &ldquo;Error&rdquo;</td></tr>
+                        <tr><td style="padding:.3rem .8rem;">pageUrl=@/prod;pageTitle!=Error</td><td style="padding:.3rem .8rem;">AND condition (semicolon separator)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </details>
+
+        {# ── Error ───────────────────────────────────────────────────────── #}
+        {% if error %}
+        <div class="alert alert-danger" style="padding:1rem; background:#fde; border:1px solid #c00; border-radius:4px; margin-bottom:1rem; color:#a00;">
+            <strong>{{ 'General_Error'|translate }}:</strong> {{ error|e }}
+        </div>
+        {% endif %}
+
+        {# ── Summary ─────────────────────────────────────────────────────── #}
+        {% if summary is not null %}
+        <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin-bottom:1.5rem;">
+            {% set summaryItems = [
+                {'key': 'nb_hits',          'label': 'Actions_ColumnPageviews'},
+                {'key': 'nb_visits',        'label': 'General_ColumnNbVisits'},
+                {'key': 'nb_uniq_visitors', 'label': 'General_ColumnNbUniqVisitors'},
+                {'key': 'nb_uniq_pages',    'label': 'ActionFilter_UniquePages'},
+            ] %}
+            {% for item in summaryItems %}
+            <div style="background:#f0f4ff; border-radius:6px; padding:1rem; text-align:center;">
+                <div style="font-size:1.6rem; font-weight:700; color:#2563eb;">
+                    {{ attribute(summary, item.key)|default(0)|number_format }}
+                </div>
+                <div style="font-size:.85rem; color:#555; margin-top:.2rem;">
+                    {{ item.label|translate }}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {# ── Results table ───────────────────────────────────────────────── #}
+        {% if results is not null %}
+            {% if results|length == 0 %}
+            <p style="color:#888; font-style:italic;">{{ 'ActionFilter_NoResults'|translate }}</p>
+            {% else %}
+            <p style="color:#555; margin-bottom:.5rem;">
+                {{ results|length }} {{ 'ActionFilter_RowsShown'|translate }}
+                {% if results|length == filterLimit %}
+                &nbsp;&mdash;&nbsp;
+                <em style="color:#888;">{{ 'ActionFilter_LimitNote'|translate }}</em>
+                {% endif %}
+            </p>
+            <div style="overflow-x:auto;">
+            <table class="table" style="border-collapse:collapse; width:100%; font-size:.9rem;">
+                <thead>
+                    <tr style="background:#f0f0f0;">
+                        <th style="padding:.5rem 1rem; text-align:left; border-bottom:2px solid #ddd;">
+                            {% if filterType == 'pageTitles' %}
+                                {{ 'Actions_ColumnPageName'|translate }}
+                            {% else %}
+                                {{ 'Actions_ColumnPageURL'|translate }}
+                            {% endif %}
+                        </th>
+                        <th style="padding:.5rem 1rem; text-align:right; border-bottom:2px solid #ddd;">{{ 'Actions_ColumnPageviews'|translate }}</th>
+                        <th style="padding:.5rem 1rem; text-align:right; border-bottom:2px solid #ddd;">{{ 'General_ColumnNbVisits'|translate }}</th>
+                        <th style="padding:.5rem 1rem; text-align:right; border-bottom:2px solid #ddd;">{{ 'General_ColumnNbUniqVisitors'|translate }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in results %}
+                    <tr style="border-bottom:1px solid #eee; {% if loop.index is odd %}background:#fafafa;{% endif %}">
+                        <td style="padding:.45rem 1rem; word-break:break-all; max-width:500px;">{{ row.label|e }}</td>
+                        <td style="padding:.45rem 1rem; text-align:right;">{{ row.nb_hits|number_format }}</td>
+                        <td style="padding:.45rem 1rem; text-align:right;">{{ row.nb_visits|number_format }}</td>
+                        <td style="padding:.45rem 1rem; text-align:right;">{{ row.nb_uniq_visitors|number_format }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            </div>
+            {% endif %}
+        {% endif %}
+
+    </div>{# /card-content #}
+</div>{# /card #}
+{% endblock %}

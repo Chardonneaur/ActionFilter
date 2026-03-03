@@ -1,0 +1,17 @@
+{
+    "name": "ActionFilter",
+    "description": "Action-level filtering for Matomo. Addresses the limitation described in matomo-org/matomo#22712 where segments only apply at the visit level. This plugin provides API methods that filter individual page views and actions directly, rather than filtering visits that contain matching actions.",
+    "version": "0.1.0",
+    "theme": false,
+    "homepage": "https://github.com/matomo-org/matomo/issues/22712",
+    "authors": [
+        {
+            "name": "Community Plugin",
+            "email": "",
+            "homepage": ""
+        }
+    ],
+    "require": {
+        "matomo": ">=5.0.0-b1,<6.0.0-b1"
+    }
+}
